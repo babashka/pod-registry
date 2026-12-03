@@ -3,17 +3,10 @@
 (ns auto-merge-datahike
   (:require [babashka.cli :as cli]
             [babashka.process :refer [shell]]
-            [clojure.data.json :as json]
             [clojure.edn :as edn]
-            [clojure.string :as str]))
-
-(def repo (or (System/getenv "GITHUB_REPOSITORY") "babashka/pod-registry"))
-
-(defn gh-api [& args]
-  (:out (apply shell {:out :string} "gh" "api" args)))
-
-(defn gh-json [path]
-  (json/read-str (gh-api path) :key-fn keyword))
+            [clojure.string :as str]
+            [pod-registry.artifact-hash :as hash]
+            [pod-registry.github :as gh]))
 
 (defn changed-lines [patch]
   (let [lines (str/split-lines (or patch ""))]
@@ -68,7 +61,10 @@
                                (re-matches #"[A-Za-z0-9_-][A-Za-z0-9_.-]*" (subs url (count url-prefix)))
                                (not (str/includes? url ".."))))
                        (:pod/artifacts manifest)))
-          (str "manifest artifact URL not under " url-prefix))))))
+          (str "manifest artifact URL not under " url-prefix)
+          :else
+          (when-let [{:keys [url status]} (first (hash/problems manifest))]
+            (str "artifact hash check failed for " url ": " (name status))))))))
 
 (def cli-spec
   {:pr {:desc "PR number"
@@ -82,18 +78,14 @@
   (let [{number :pr :keys [dry-run]} (cli/parse-opts args {:spec cli-spec
                                                            :args->opts [:pr]
                                                            :require [:pr]})
-        pr (gh-json (format "repos/%s/pulls/%s" repo number))
-        files (gh-json (format "repos/%s/pulls/%s/files" repo number))
-        head-sha (-> pr :head :sha)
-        fetch-manifest (fn [path]
-                         (gh-api "-H" "Accept: application/vnd.github.raw"
-                                 (format "repos/%s/contents/%s?ref=%s"
-                                         (-> pr :head :repo :full_name) path head-sha)))]
-    (if-let [reason (check-pr pr files fetch-manifest)]
+        pr (gh/pr number)
+        files (gh/pr-files number)
+        head-sha (-> pr :head :sha)]
+    (if-let [reason (check-pr pr files #(gh/file-at pr %))]
       (println (format "Not merging #%s: %s" number reason))
       (do (println (format "Merging #%s at %s" number head-sha))
           (when-not dry-run
-            (shell "gh" "pr" "merge" number "--repo" repo "--merge" "--match-head-commit" head-sha))))))
+            (shell "gh" "pr" "merge" number "--repo" gh/repo "--merge" "--match-head-commit" head-sha))))))
 
 (when (= *file* (System/getProperty "babashka.file"))
   (apply -main *command-line-args*))

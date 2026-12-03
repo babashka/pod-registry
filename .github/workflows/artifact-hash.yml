@@ -1,0 +1,27 @@
+name: Check artifact hashes
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'manifests/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  artifact-hash:
+    runs-on: ubuntu-latest
+    steps:
+      # Checks out the base branch. Never check out or run PR code here.
+      - uses: actions/checkout@v4
+      - uses: DeLaGuardo/setup-clojure@13.7.0
+        with:
+          bb: latest
+      - name: Check that every artifact has a matching :artifact/hash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bb script/artifact-hash.clj
