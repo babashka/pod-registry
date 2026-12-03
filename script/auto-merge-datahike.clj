@@ -1,8 +1,9 @@
 #!/usr/bin/env bb
 
 (ns auto-merge-datahike
-  (:require [babashka.process :refer [shell]]
-            [cheshire.core :as json]
+  (:require [babashka.cli :as cli]
+            [babashka.process :refer [shell]]
+            [clojure.data.json :as json]
             [clojure.edn :as edn]
             [clojure.string :as str]))
 
@@ -12,7 +13,7 @@
   (:out (apply shell {:out :string} "gh" "api" args)))
 
 (defn gh-json [path]
-  (json/parse-string (gh-api path) true))
+  (json/read-str (gh-api path) :key-fn keyword))
 
 (defn changed-lines [patch]
   (let [lines (str/split-lines (or patch ""))]
@@ -69,9 +70,18 @@
                        (:pod/artifacts manifest)))
           (str "manifest artifact URL not under " url-prefix))))))
 
+(def cli-spec
+  {:pr {:desc "PR number"
+        :coerce :string
+        :default (System/getenv "PR_NUMBER")
+        :default-desc "$PR_NUMBER"}
+   :dry-run {:desc "Check without merging"
+             :coerce :boolean}})
+
 (defn -main [& args]
-  (let [dry-run (some #{"--dry-run"} args)
-        number (or (first (remove #{"--dry-run"} args)) (System/getenv "PR_NUMBER"))
+  (let [{number :pr :keys [dry-run]} (cli/parse-opts args {:spec cli-spec
+                                                           :args->opts [:pr]
+                                                           :require [:pr]})
         pr (gh-json (format "repos/%s/pulls/%s" repo number))
         files (gh-json (format "repos/%s/pulls/%s/files" repo number))
         head-sha (-> pr :head :sha)
