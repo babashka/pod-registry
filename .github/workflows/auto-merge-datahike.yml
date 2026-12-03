@@ -1,0 +1,25 @@
+name: Auto-merge Datahike pod updates
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'TimoKramer'
+    runs-on: ubuntu-latest
+    steps:
+      # Checks out the base branch. Never check out or run PR code here.
+      - uses: actions/checkout@v4
+      - uses: DeLaGuardo/setup-clojure@13.7.0
+        with:
+          bb: latest
+      - name: Merge if PR only adds a Datahike pod version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bb script/auto-merge-datahike.clj
