@@ -2,6 +2,7 @@
 
 (ns auto-merge-datahike
   (:require [babashka.cli :as cli]
+            [babashka.fs :as fs]
             [babashka.process :refer [shell]]
             [clojure.edn :as edn]
             [clojure.string :as str]
@@ -16,9 +17,40 @@
 (defn load-pod-line [version]
   (format "(pods/load-pod 'replikativ/datahike \"%s\")" version))
 
+(def manifest-dir "manifests/replikativ/datahike")
+
+(defn- version-key [v]
+  (mapv parse-long (str/split v #"\.")))
+
+(defn- version< [a b]
+  (let [n (max (count a) (count b))
+        pad #(into % (repeat (- n (count %)) 0))]
+    (neg? (compare (pad a) (pad b)))))
+
+(defn previous-manifest
+  "Returns the manifest in manifest-dir with the highest version below version, or nil if absent."
+  [version]
+  (when-let [previous (->> (fs/list-dir manifest-dir)
+                           (map (comp str fs/file-name))
+                           (filter #(re-matches #"[0-9]+(\.[0-9]+)*" %))
+                           (filter #(version< (version-key %) (version-key version)))
+                           (sort-by version-key version<)
+                           last)]
+    (edn/read-string (slurp (str manifest-dir "/" previous "/manifest.edn")))))
+
+(defn- platforms [manifest]
+  (frequencies (map (juxt :os/name :os/arch) (:pod/artifacts manifest))))
+
+(defn- executables [manifest]
+  (into {} (map (juxt (juxt :os/name :os/arch) :artifact/executable)) (:pod/artifacts manifest)))
+
+(def unchanged-keys [:pod/description :pod/license :pod/example :pod/language])
+
 (defn check-pr
-  "Returns nil if pr only adds a Datahike pod version, or the reason it does not."
-  [pr files fetch-manifest]
+  "Returns nil if pr only adds a Datahike pod version, or the reason it does not.
+  fetch-manifest returns the content of a path in pr.
+  previous-manifest returns the manifest of the highest version below a version, or nil if absent."
+  [pr files fetch-manifest previous-manifest]
   (let [by-name (into {} (map (juxt :filename identity)) files)
         manifest-files (filter #(re-matches #"manifests/replikativ/datahike/[^/]+/manifest\.edn" (:filename %)) files)
         manifest-file (first manifest-files)
@@ -63,8 +95,25 @@
                        (:pod/artifacts manifest)))
           (str "manifest artifact URL not under " url-prefix)
           :else
-          (when-let [{:keys [url status]} (first (hash/problems manifest))]
-            (str "artifact hash check failed for " url ": " (name status))))))))
+          (let [previous (previous-manifest version)]
+            (cond
+              (nil? previous) "no previous Datahike manifest"
+              (not= (set (keys manifest)) (set (keys previous)))
+              (str "manifest keys differ from " (:pod/version previous))
+              (not= (select-keys manifest unchanged-keys) (select-keys previous unchanged-keys))
+              (str "manifest description, license, example or language differs from " (:pod/version previous))
+              (not= (platforms manifest) (platforms previous))
+              (str "manifest platforms differ from " (:pod/version previous))
+              (not= (executables manifest) (executables previous))
+              (str "manifest executables differ from " (:pod/version previous))
+              :else
+              (some (fn [[artifact {:keys [url status entries]}]]
+                      (cond
+                        (not= :ok status)
+                        (str "artifact hash check failed for " url ": " (name status))
+                        (not (some #{(:artifact/executable artifact)} entries))
+                        (str url " does not contain " (:artifact/executable artifact))))
+                    (map (juxt identity hash/check-artifact) (:pod/artifacts manifest))))))))))
 
 (def cli-spec
   {:pr {:desc "PR number"
@@ -81,7 +130,7 @@
         pr (gh/pr number)
         files (gh/pr-files number)
         head-sha (-> pr :head :sha)]
-    (if-let [reason (check-pr pr files #(gh/file-at pr %))]
+    (if-let [reason (check-pr pr files #(gh/file-at pr %) previous-manifest)]
       (println (format "Not merging #%s: %s" number reason))
       (do (println (format "Merging #%s at %s" number head-sha))
           (when-not dry-run
