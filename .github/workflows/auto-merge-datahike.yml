@@ -15,8 +15,9 @@ jobs:
     steps:
       # Checks out the base branch. Never check out or run PR code here.
       - uses: actions/checkout@v4
-      - name: Install babashka
-        run: curl -sL https://raw.githubusercontent.com/babashka/babashka/master/install | sudo bash
+      - uses: DeLaGuardo/setup-clojure@13.7.0
+        with:
+          bb: latest
       - name: Merge if PR only adds a Datahike pod version
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
