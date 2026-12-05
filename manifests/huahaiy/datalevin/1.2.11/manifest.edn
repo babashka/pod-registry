@@ -8,16 +8,20 @@
  [{:os/name             "Linux.*"
    :os/arch             "amd64"
    :artifact/url        "https://github.com/datalevin/datalevin/releases/download/1.2.11/dtlv-1.2.11-linux-amd64.zip"
+   :artifact/hash       "sha256:u8oQMmaQtbGy9/qag4ksNBJikzJiYZHUtXZBux5g1BA="
    :artifact/executable "dtlv"}
   {:os/name             "Linux.*"
    :os/arch             "aarch64"
    :artifact/url        "https://github.com/datalevin/datalevin/releases/download/1.2.11/dtlv-1.2.11-linux-aarch64.zip"
+   :artifact/hash       "sha256:TMCBZR0DQSlFqHH8DFuaZ41lV1NRJRJj9DJa4dw1/Aw="
    :artifact/executable "dtlv"}
   {:os/name             "Mac.*"
    :os/arch             "aarch64"
    :artifact/url        "https://github.com/datalevin/datalevin/releases/download/1.2.11/dtlv-1.2.11-macos-aarch64.zip"
+   :artifact/hash       "sha256:js+GQZLJ+zkBHw81thqkx/57DsBYGTOK4Dt8NkOD/uk="
    :artifact/executable "dtlv"}
   {:os/name             "Windows.*"
    :os/arch             "amd64"
    :artifact/url        "https://github.com/datalevin/datalevin/releases/download/1.2.11/dtlv-1.2.11-windows-amd64.zip"
+   :artifact/hash       "sha256:vDJJekZryw8Adwl3zDn3VfQrR2i8bOyQLDYWROiQu0o="
    :artifact/executable "dtlv.exe"}]}
