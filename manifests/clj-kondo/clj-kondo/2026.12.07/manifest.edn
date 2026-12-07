@@ -8,20 +8,25 @@
  [{:os/name "Mac.*"
    :os/arch "aarch64"
    :artifact/url "https://github.com/clj-kondo/clj-kondo/releases/download/v2026.12.07/clj-kondo-2026.12.07-macos-aarch64.zip"
+   :artifact/hash "sha256:lvh6Wk8zWltLYSenhJKSrWSZ3NFJhUaCx2p3D2e50sg="
    :artifact/executable "clj-kondo"}
   {:os/name "Mac.*"
    :os/arch "x86_64"
    :artifact/url "https://github.com/clj-kondo/clj-kondo/releases/download/v2026.12.07/clj-kondo-2026.12.07-macos-amd64.zip"
+   :artifact/hash "sha256:pB9BtkPN5FPGg9pnADU7BKUX4pjhJtSM0cIFFJ/220E="
    :artifact/executable "clj-kondo"}
   {:os/name "Linux.*"
    :os/arch "aarch64"
    :artifact/url "https://github.com/clj-kondo/clj-kondo/releases/download/v2026.12.07/clj-kondo-2026.12.07-linux-aarch64.zip"
+   :artifact/hash "sha256:p/OyVykGdAvGUi17n7PsOYgMfR7PJJdhHS/sPH0DhN0="
    :artifact/executable "clj-kondo"}
   {:os/name "Linux.*"
    :os/arch "amd64"
    :artifact/url "https://github.com/clj-kondo/clj-kondo/releases/download/v2026.12.07/clj-kondo-2026.12.07-linux-static-amd64.zip"
+   :artifact/hash "sha256:zfv6w+A2Yar21sigUhCUMDcdVxu0HvLsEtPFKSQr1G4="
    :artifact/executable "clj-kondo"}
   {:os/name "Windows.*"
    :os/arch "amd64"
    :artifact/url "https://github.com/clj-kondo/clj-kondo/releases/download/v2026.12.07/clj-kondo-2026.12.07-windows-amd64.zip"
+   :artifact/hash "sha256:lyRMvdfMyS/YL+RYGbemyx3e0XFoQxR90ROB0pE2aTM="
    :artifact/executable "clj-kondo.exe"}]}
