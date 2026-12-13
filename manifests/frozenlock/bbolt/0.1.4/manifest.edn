@@ -16,24 +16,30 @@
  [{:os/name "Linux.*"
    :os/arch "amd64"
    :artifact/url "https://github.com/frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.4/pod-frozenlock-bbolt_0.1.4_Linux_x86_64.zip"
+   :artifact/hash "sha256:2JtUwG63se4hRaBhOUlX9o2FW5XFCmkWCQkdH5U8LgE="
    :artifact/executable "pod-frozenlock-bbolt"}
   {:os/name "Linux.*"
    :os/arch "aarch64"
    :artifact/url "https://github.com/frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.4/pod-frozenlock-bbolt_0.1.4_Linux_arm64.zip"
+   :artifact/hash "sha256:Vy/UkZyjHJ/axV7KgeWOH4plAFvOYABSfdJsfZSLGWQ="
    :artifact/executable "pod-frozenlock-bbolt"}
   {:os/name "Mac.*"
    :os/arch "x86_64"
    :artifact/url "https://github.com/frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.4/pod-frozenlock-bbolt_0.1.4_Darwin_x86_64.zip"
+   :artifact/hash "sha256:gkRPBwF8qFR02IN45mw2U2A4m2YEDepMMB9lOsKoRtY="
    :artifact/executable "pod-frozenlock-bbolt"}
   {:os/name "Mac.*"
    :os/arch "aarch64"
    :artifact/url "https://github.com/frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.4/pod-frozenlock-bbolt_0.1.4_Darwin_arm64.zip"
+   :artifact/hash "sha256:yR8eY9CWRtHhHCWJcrxGQoqcuYyBbUaVxn8JfUiAVPc="
    :artifact/executable "pod-frozenlock-bbolt"}
   {:os/name "Windows.*"
    :os/arch "amd64"
    :artifact/url "https://github.com/frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.4/pod-frozenlock-bbolt_0.1.4_Windows_x86_64.zip"
+   :artifact/hash "sha256:Cug2SxGFsMtBcJgWkja1ymm7KxmOF5d+81Tfqym4XF0="
    :artifact/executable "pod-frozenlock-bbolt.exe"}
   {:os/name "Windows.*"
    :os/arch "aarch64"
    :artifact/url "https://github.com/frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.4/pod-frozenlock-bbolt_0.1.4_Windows_arm64.zip"
+   :artifact/hash "sha256:VFfB62/5+PCI/BQt8HOrCrVEHMnNroD4EpYh9YSI+FU="
    :artifact/executable "pod-frozenlock-bbolt.exe"}]}
