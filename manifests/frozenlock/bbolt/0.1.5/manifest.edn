@@ -1,0 +1,37 @@
+{:pod/name        frozenlock/bbolt
+ :pod/description "Ordered key/value store with ACID transactions, backed by bbolt"
+ :pod/version     "0.1.5"
+ :pod/license     "EPL-2.0"
+ :pod/language    "go"
+ :pod/example     "https://raw.githubusercontent.com/babashka/pod-registry/master/examples/frozenlock_bbolt.clj"
+ :pod/artifacts
+ [{:os/name "Linux.*"
+   :os/arch "amd64"
+   :artifact/url "https://github.com/Frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.5/pod-frozenlock-bbolt_0.1.5_Linux_x86_64.zip"
+   :artifact/hash "sha256:pXoJxIlQrJGRS9M7VCWfk6hxPH3i6dW69KB4fih7YVc="
+   :artifact/executable "pod-frozenlock-bbolt"}
+  {:os/name "Linux.*"
+   :os/arch "aarch64"
+   :artifact/url "https://github.com/Frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.5/pod-frozenlock-bbolt_0.1.5_Linux_arm64.zip"
+   :artifact/hash "sha256:aV32uM5HycZhSv4LpeFH1/WMsp2UrEjD4O28xd0Wzno="
+   :artifact/executable "pod-frozenlock-bbolt"}
+  {:os/name "Mac.*"
+   :os/arch "x86_64"
+   :artifact/url "https://github.com/Frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.5/pod-frozenlock-bbolt_0.1.5_Darwin_x86_64.zip"
+   :artifact/hash "sha256:XwBuq799Vv9Lt6gy0T5neujYt8mJFrslGb5CZnqc9AA="
+   :artifact/executable "pod-frozenlock-bbolt"}
+  {:os/name "Mac.*"
+   :os/arch "aarch64"
+   :artifact/url "https://github.com/Frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.5/pod-frozenlock-bbolt_0.1.5_Darwin_arm64.zip"
+   :artifact/hash "sha256:RQS5MWbT7d0M9twGCdsrrb8JDf7yWR7AQE9s0zx5lAo="
+   :artifact/executable "pod-frozenlock-bbolt"}
+  {:os/name "Windows.*"
+   :os/arch "amd64"
+   :artifact/url "https://github.com/Frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.5/pod-frozenlock-bbolt_0.1.5_Windows_x86_64.zip"
+   :artifact/hash "sha256:0cZyaaBgRK9CPkyyvTRgI6ljQQmmFCuYoPaaAsd/s/E="
+   :artifact/executable "pod-frozenlock-bbolt.exe"}
+  {:os/name "Windows.*"
+   :os/arch "aarch64"
+   :artifact/url "https://github.com/Frozenlock/pod-frozenlock-bbolt/releases/download/v0.1.5/pod-frozenlock-bbolt_0.1.5_Windows_arm64.zip"
+   :artifact/hash "sha256:xzCSd7hO7UccdKpsAFnHWantMGZThQTzSaWWUAJavwc="
+   :artifact/executable "pod-frozenlock-bbolt.exe"}]}
