@@ -1,0 +1,27 @@
+{:pod/name        huahaiy/datalevin
+ :pod/description "Datalevin Database"
+ :pod/version     "1.2.12"
+ :pod/license     "EPL"
+ :pod/example     "examples/datalevin.clj"
+ :pod/language    "clojure"
+ :pod/artifacts
+ [{:os/name             "Linux.*"
+   :os/arch             "amd64"
+   :artifact/url        "https://github.com/datalevin/datalevin/releases/download/1.2.12/dtlv-1.2.12-linux-amd64.zip"
+   :artifact/hash       "sha256:n/WsCkfkPrKQv8AzbTIpgb1f+u5s52SA42izBJCJdtU="
+   :artifact/executable "dtlv"}
+  {:os/name             "Linux.*"
+   :os/arch             "aarch64"
+   :artifact/url        "https://github.com/datalevin/datalevin/releases/download/1.2.12/dtlv-1.2.12-linux-aarch64.zip"
+   :artifact/hash       "sha256:nv5pTn9VeytEk/per3lBl5V3g052OhabP32yMA3y/S8="
+   :artifact/executable "dtlv"}
+  {:os/name             "Mac.*"
+   :os/arch             "aarch64"
+   :artifact/url        "https://github.com/datalevin/datalevin/releases/download/1.2.12/dtlv-1.2.12-macos-aarch64.zip"
+   :artifact/hash       "sha256:yQbKwzlOSMNJzZ05ySrK3DPiow4xA0QR8bysS0fIVr4="
+   :artifact/executable "dtlv"}
+  {:os/name             "Windows.*"
+   :os/arch             "amd64"
+   :artifact/url        "https://github.com/datalevin/datalevin/releases/download/1.2.12/dtlv-1.2.12-windows-amd64.zip"
+   :artifact/hash       "sha256:Z+GlFPDFU8lGrC7PtD2iKJsAeeQuCNbbPzrn5iypjSc="
+   :artifact/executable "dtlv.exe"}]}
