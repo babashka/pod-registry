@@ -8,20 +8,25 @@
  [{:os/name "Linux.*"
    :os/arch "amd64"
    :artifact/url "https://github.com/babashka/pod-babashka-go-sqlite3/releases/download/v0.3.13/pod-babashka-go-sqlite3-0.3.13-linux-amd64.zip"
+   :artifact/hash "sha256:XfjXn7EsxO7Hd7Mmz5EiDqVPnB4cyMxo3LkAiDw91a4="
    :artifact/executable "pod-babashka-go-sqlite3"}
   {:os/name "Linux.*"
    :os/arch "aarch64"
    :artifact/url "https://github.com/babashka/pod-babashka-go-sqlite3/releases/download/v0.3.13/pod-babashka-go-sqlite3-0.3.13-linux-aarch64.zip"
+   :artifact/hash "sha256:wGyEa8KHer8ZhG/RCCcNe3Ppj+KXeIBlT4Sx8yVBOUk="
    :artifact/executable "pod-babashka-go-sqlite3"}
   {:os/name "Mac.*"
    :os/arch "x86_64"
    :artifact/url "https://github.com/babashka/pod-babashka-go-sqlite3/releases/download/v0.3.13/pod-babashka-go-sqlite3-0.3.13-macos-amd64.zip"
+   :artifact/hash "sha256:e6LXk4bhbiYOTDaH7o1uNsLs6W6qi7ti8pwSR3D3FEA="
    :artifact/executable "pod-babashka-go-sqlite3"}
   {:os/name "Mac.*"
    :os/arch "aarch64"
    :artifact/url "https://github.com/babashka/pod-babashka-go-sqlite3/releases/download/v0.3.13/pod-babashka-go-sqlite3-0.3.13-macos-aarch64.zip"
+   :artifact/hash "sha256:k1AqL3mgsXsKWCbu5/qCvlFH5ZhKSeLnZNBA1JuyYzA="
    :artifact/executable "pod-babashka-go-sqlite3"}
   {:os/name "Windows.*"
    :os/arch "amd64"
    :artifact/url "https://github.com/babashka/pod-babashka-go-sqlite3/releases/download/v0.3.13/pod-babashka-go-sqlite3-0.3.13-windows-amd64.zip"
+   :artifact/hash "sha256:KJMGh85UITHQ0Q5WaN9J3ajbliQgX3ODKBzDUsowlHQ="
    :artifact/executable "pod-babashka-go-sqlite3.exe"}]}
