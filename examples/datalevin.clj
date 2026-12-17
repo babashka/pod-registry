@@ -2,7 +2,7 @@
 
 (require '[babashka.pods :as pods])
 
-(pods/load-pod 'huahaiy/datalevin "1.2.12")
+(pods/load-pod 'huahaiy/datalevin "1.2.13")
 
 (require '[pod.huahaiy.datalevin :as d])
 
