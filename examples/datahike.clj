@@ -2,7 +2,7 @@
 
 (require '[babashka.pods :as pods])
 
-(pods/load-pod 'replikativ/datahike "0.8.2039")
+(pods/load-pod 'replikativ/datahike "0.8.2042")
 
 (require '[datahike.pod :as d])
 
