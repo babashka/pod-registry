@@ -1,0 +1,27 @@
+{:pod/name replikativ/datahike
+ :pod/description "A fast, immutable, distributed & compositional Datalog engine for everyone."
+ :pod/version "0.8.2073"
+ :pod/license "EPL 1.0"
+ :pod/example "https://raw.githubusercontent.com/babashka/pod-registry/master/examples/datahike.clj"
+ :pod/language "clojure"
+ :pod/artifacts
+ [{:os/name "Linux.*"
+   :os/arch "amd64"
+   :artifact/url "https://github.com/replikativ/datahike/releases/download/0.8.2073/datahike-0.8.2073-linux-amd64.zip"
+   :artifact/hash "sha256:blreCLH+bTwAPQVbj8ZgD6l+clvhBzXzAkSS5fxJG38="
+   :artifact/executable "dthk"}
+  {:os/name "Linux.*"
+   :os/arch "aarch64"
+   :artifact/url "https://github.com/replikativ/datahike/releases/download/0.8.2073/datahike-0.8.2073-linux-aarch64.zip"
+   :artifact/hash "sha256:Xn/gfAPSGlVMTAeRu5jrT3lAc3kJbMpP5UoSUSYydNE="
+   :artifact/executable "dthk"}
+  {:os/name "Mac.*"
+   :os/arch "x86_64"
+   :artifact/url "https://github.com/replikativ/datahike/releases/download/0.8.2073/datahike-0.8.2073-macos-amd64.zip"
+   :artifact/hash "sha256:J5Brwv8KFaJR2IWaDPSB94jhVvCrBdI4vwuh1xcjpO8="
+   :artifact/executable "dthk"}
+  {:os/name "Mac.*"
+   :os/arch "aarch64"
+   :artifact/url "https://github.com/replikativ/datahike/releases/download/0.8.2073/datahike-0.8.2073-macos-aarch64.zip"
+   :artifact/hash "sha256:5/hw6/JgtJdFh08R75YEf4+L4YqexIE2HNoh//n1cJk="
+   :artifact/executable "dthk"}]}
